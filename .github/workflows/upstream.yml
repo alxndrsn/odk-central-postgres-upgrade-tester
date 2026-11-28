@@ -30,6 +30,14 @@ jobs:
           - script: test-upgrade_ok-with-restarts
             initial: upstream/master
             target: upstream/next
+          - script: test-upgrade_stale-postmaster-pid-with-retries
+            initial: upgrade-pg-14-official-initial
+            target: upstream/next
+            postmaster_pid: 12
+          - script: test-upgrade_stale-postmaster-pid-with-retries
+            initial: upgrade-pg-14-official-last
+            target: upstream/next
+            postmaster_pid: 12
           - script: test-multi-upgrade_ok
             branches: upgrade-pg-9.6,upgrade-pg-14-official-initial,upgrade-pg-14-official-last,upstream/master,upstream/next
     steps:
@@ -39,6 +47,7 @@ jobs:
           INITIAL_BRANCH: ${{ matrix.initial }}
           TARGET_BRANCH: ${{ matrix.target }}
           BRANCHES: ${{ matrix.branches }}
+          POSTMASTER_PID: ${{ matrix.postmaster_pid }}
       - name: service logs
         if: always()
         continue-on-error: true

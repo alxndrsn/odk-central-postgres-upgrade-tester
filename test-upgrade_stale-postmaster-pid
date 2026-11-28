@@ -30,7 +30,7 @@ fi
 # the likely numbers this PID can land on.  The value here should be
 # the *most likely* value for that PID.  In future, this might vary
 # between different central branches.
-stalePid=13
+stalePid="${POSTMASTER_PID-13}"
 
 setup_standard
 
