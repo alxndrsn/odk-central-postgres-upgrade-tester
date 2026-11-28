@@ -1,6 +1,9 @@
 set -eu
 set -o pipefail
 
+vPostgresPrevious=14 # version in getodk/central#master
+vPostgresLatest=18   # version in getodk/central#next
+
 libDir="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
 
 #> PROCESS CLI ARGS >#
@@ -46,7 +49,8 @@ configure_environment() {
     exit 1
   fi
 
-  baseRepo=https://github.com/alxndrsn/odk-central.git # TODO this will need to be updated to getodk/central
+  baseRepo=https://github.com/alxndrsn/odk-central.git
+  upstream=https://github.com/getodk/central.git
   initialBranch="$INITIAL_BRANCH"
   # include a nonce in the test directory, as we will not own the postgres data
   # directory by the end of the test.  An alternative would be to `sudo` when
@@ -70,7 +74,11 @@ clone_central_repo() {
   # I suspect we -have- to maintain the `central` name as per https://github.com/getodk/central/issues/300
   git clone "$baseRepo" central # fetch the whole repo so that git describe --tags works predictably
   cd central
-  ls
+
+  log "[clone_central_repo] Adding getodk upstream..."
+  git remote add upstream "$upstream"
+  git fetch upstream
+
   git_checkout "$initialBranch"
   touch ./files/allow-postgres14-upgrade
 }
@@ -168,6 +176,8 @@ exec_in_service_container() {
 branch_to_version() {
   sed -E \
       -e 's/upgrade-pg-([0-9.]+)(-official-.*)?/\1/' \
+      -e "s/^upstream\/next$/$vPostgresLatest/" \
+      -e "s/^upstream\/master$/$vPostgresPrevious/" \
   <<<"$1"
 }
 
