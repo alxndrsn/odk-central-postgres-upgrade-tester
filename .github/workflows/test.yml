@@ -33,7 +33,10 @@ jobs:
         - test-new-install-postgres14-first
     steps:
       - uses: actions/checkout@v6
-      - run: INITIAL_BRANCH=${{ matrix.targetBranch }} TARGET_BRANCH=${{ matrix.targetBranch }} ./${{ matrix.testScript }} --force
+      - run: ./${{ matrix.testScript }} --force
+        env:
+          INITIAL_BRANCH: ${{ matrix.targetBranch }}
+          TARGET_BRANCH:  ${{ matrix.targetBranch }}
       - name: service logs
         if: always()
         continue-on-error: true
@@ -67,7 +70,10 @@ jobs:
           targetBranch: "upgrade-pg-17"
     steps:
       - uses: actions/checkout@v6
-      - run: INITIAL_BRANCH=${{ matrix.initialBranch }} TARGET_BRANCH=${{ matrix.targetBranch }} ./test-upgrade_ok-with-restarts --force
+      - run: ./test-upgrade_ok-with-restarts --force
+        env:
+          INITIAL_BRANCH: ${{ matrix.initialBranch }}
+          TARGET_BRANCH:  ${{ matrix.targetBranch }}
       - name: service logs
         if: always()
         continue-on-error: true
@@ -95,7 +101,10 @@ jobs:
         - "upgrade-pg-18"
     steps:
       - uses: actions/checkout@v6
-      - run: INITIAL_BRANCH=${{ matrix.initialBranch }} TARGET_BRANCH=${{ matrix.targetBranch }} ./test-upgrade_ok-restricted-size --force
+      - run: ./test-upgrade_ok-restricted-size --force
+        env:
+          INITIAL_BRANCH: ${{ matrix.initialBranch }}
+          TARGET_BRANCH:  ${{ matrix.targetBranch }}
       - name: service logs
         if: always()
         continue-on-error: true
@@ -195,7 +204,10 @@ jobs:
         - "upgrade-pg-18"
     steps:
       - uses: actions/checkout@v6
-      - run: INITIAL_BRANCH=${{ matrix.initialBranch }} TARGET_BRANCH=${{ matrix.targetBranch }} ./test-upgrade_no-space-destination --force
+      - run: ./test-upgrade_no-space-destination --force
+        env:
+          INITIAL_BRANCH: ${{ matrix.initialBranch }}
+          TARGET_BRANCH:  ${{ matrix.targetBranch }}
       - name: service logs
         if: always()
         continue-on-error: true
@@ -229,7 +241,10 @@ jobs:
           targetBranch: "upgrade-pg-17"
     steps:
       - uses: actions/checkout@v6
-      - run: INITIAL_BRANCH=${{ matrix.initialBranch }} TARGET_BRANCH=${{ matrix.targetBranch }} ./test-upgrade_docker-build-failure --force
+      - run: ./test-upgrade_docker-build-failure --force
+        env:
+          INITIAL_BRANCH: ${{ matrix.initialBranch }}
+          TARGET_BRANCH:  ${{ matrix.targetBranch }}
       - name: service logs
         if: always()
         continue-on-error: true
