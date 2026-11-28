@@ -9,7 +9,8 @@ IFS=',' read -r -a targetBranches <<<"$_targetBranches"
 setup_standard
 
 if ! [[ "${CI-}" = "" ]]; then
-  if ! [[ ${targetBranches[-1]} =~ -$vPostgresLatest(-*)?$ ]]; then
+  if ! [[ ${targetBranches[-1]} =~ -$vPostgresLatest(-*)?$ ]] &&
+     ! [[ ${targetBranches[-1]} = upstream/next ]]; then
     log "!!!"
     log "!!! There's no point testing a multi-upgrade in CI which doesn't end with"
     log "!!! the latest postgres version: if the final version is pre-v$vPostgresLatest,"
