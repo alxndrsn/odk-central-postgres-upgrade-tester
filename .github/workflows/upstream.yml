@@ -18,6 +18,8 @@ jobs:
         include:
           - script: test-new-install
             target: upstream/next
+          - script: test-new-install-postgres14-first
+            target: upstream/next
           - script: test-upgrade_ok-with-restarts
             initial: upgrade-pg-9.6
             target: upstream/next
