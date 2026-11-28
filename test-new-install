@@ -3,37 +3,16 @@
 # Test that a fresh install with the latest central version will
 # start normally.
 
-if ! [[ "$INITIAL_BRANCH" = "$TARGET_BRANCH" ]]; then
+if ! [[ "${INITIAL_BRANCH-}" = "" ]]; then
   echo "[$(basename "$0")] !!!"
-  echo "[$(basename "$0")] !!! INITIAL_BRANCH and TARGET_BRANCH do not match:"
+  echo "[$(basename "$0")] !!! INITIAL_BRANCH is not a valid option for a new install."
   echo "[$(basename "$0")] !!!"
-  echo "[$(basename "$0")] !!!   INITIAL_BRANCH: $INITIAL_BRANCH"
-  echo "[$(basename "$0")] !!!    TARGET_BRANCH: $TARGET_BRANCH"
-  echo "[$(basename "$0")] !!!"
-	exit 1
+  exit 1
 fi
+INITIAL_BRANCH="$TARGET_BRANCH"
 
 . ./lib.bash
-
-check_for_dependencies
-configure_environment
-clone_central_repo
-check_for_dirty_docker
-
-log "Building and restarting containers..."
-docker compose build
-docker compose up --remove-orphans --detach
-"$libDir/docker-volumes/log-owners"
-log "Containers built and restarted OK."
-
-wait_for_service_container
-
-confirm_postgres_version "$TARGET_BRANCH"
-confirm_backend_running_ok
-log "Containers started OK."
-
-log "Seeding database..."
-seed_db
+setup_standard
 
 log "Restarting containers..."
 test_restart "$TARGET_BRANCH"
