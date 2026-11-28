@@ -17,7 +17,7 @@ jobs:
       matrix:
         include:
           - script: test-new-install
-            initial: upstream/next
+            target: upstream/next
           - script: test-upgrade_ok-with-restarts
             initial: upgrade-pg-9.6
             target: upstream/next
