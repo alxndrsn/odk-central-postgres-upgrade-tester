@@ -1,7 +1,8 @@
 set -eu
 set -o pipefail
 
-vPostgresLatest=18
+vPostgresPrevious=14 # version in getodk/central#master
+vPostgresLatest=18   # version in getodk/central#next
 
 libDir="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
 
@@ -175,7 +176,8 @@ exec_in_service_container() {
 branch_to_version() {
   sed -E \
       -e 's/upgrade-pg-([0-9.]+)(-official-.*)?/\1/' \
-      -e "s/^upstream\/(master|next)$/$vPostgresLatest/" \
+      -e "s/^upstream\/next$/$vPostgresLatest/" \
+      -e "s/^upstream\/master$/$vPostgresPrevious/" \
   <<<"$1"
 }
 
