@@ -13,7 +13,8 @@ if ! [[ "$INITIAL_BRANCH" =~ upgrade-pg-14- ]]; then
   log "!!!"
   exit 1
 fi
-if ! [[ "$TARGET_BRANCH" =~ upgrade-pg-((1[7-9])|(2[0-9])) ]]; then
+if ! [[ "$TARGET_BRANCH" =~ upgrade-pg-((1[7-9])|(2[0-9])) ]] &&
+   ! [[ "$TARGET_BRANCH" = upstream/next ]]; then
   log "!!!"
   log "!!! This test is only relevant when targeting a pgautoupgrade-backed version."
   log "!!!"
@@ -21,6 +22,7 @@ if ! [[ "$TARGET_BRANCH" =~ upgrade-pg-((1[7-9])|(2[0-9])) ]]; then
   log "!!!"
   log "!!!     TARGET_BRANCH=upgrade-pg-17 ..."
   log "!!!     TARGET_BRANCH=upgrade-pg-18 ..."
+  log "!!!     TARGET_BRANCH=upstream/next ..."
   log "!!!"
   exit 1
 fi
