@@ -35,7 +35,6 @@ jobs:
       - uses: actions/checkout@v6
       - run: ./${{ matrix.testScript }} --force
         env:
-          INITIAL_BRANCH: ${{ matrix.targetBranch }}
           TARGET_BRANCH:  ${{ matrix.targetBranch }}
       - name: service logs
         if: always()

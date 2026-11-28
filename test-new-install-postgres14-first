@@ -3,15 +3,13 @@
 # Test that a fresh postgres14 service will work without the legacy
 # postgres service previously starting.
 
-if ! [[ "$INITIAL_BRANCH" = "$TARGET_BRANCH" ]]; then
+if ! [[ "${INITIAL_BRANCH-}" = "" ]]; then
   echo "[$(basename "$0")] !!!"
-  echo "[$(basename "$0")] !!! INITIAL_BRANCH and TARGET_BRANCH do not match:"
+  echo "[$(basename "$0")] !!! INITIAL_BRANCH is not a valid option for a new install."
   echo "[$(basename "$0")] !!!"
-  echo "[$(basename "$0")] !!!   INITIAL_BRANCH: $INITIAL_BRANCH"
-  echo "[$(basename "$0")] !!!    TARGET_BRANCH: $TARGET_BRANCH"
-  echo "[$(basename "$0")] !!!"
-	exit 1
+  exit 1
 fi
+INITIAL_BRANCH="$TARGET_BRANCH"
 
 . ./lib.bash
 
