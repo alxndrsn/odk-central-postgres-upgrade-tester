@@ -55,7 +55,6 @@ jobs:
         continue-on-error: true
         run: ./get-service-logs postgres14
       - run: ./docker-volumes/catch-orphans
-        if: always()
   test-happy-single-with-restarts:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
@@ -94,7 +93,6 @@ jobs:
         continue-on-error: true
         run: ./get-service-logs postgres14
       - run: ./docker-volumes/catch-orphans
-        if: always()
   test-happy-single-restricted-volume:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
@@ -127,7 +125,6 @@ jobs:
         continue-on-error: true
         run: ./get-service-logs postgres14
       - run: ./docker-volumes/catch-orphans
-        if: always()
   test-happy-single-stale-postmaster-pid:
     runs-on: ubuntu-26.04
     timeout-minutes: 30
@@ -158,7 +155,6 @@ jobs:
         continue-on-error: true
         run: ./get-service-logs postgres14
       - run: ./docker-volumes/catch-orphans
-        if: always()
   test-happy-multi:
     runs-on: ubuntu-26.04
     timeout-minutes: 15
@@ -203,7 +199,6 @@ jobs:
         continue-on-error: true
         run: ./get-service-logs postgres14
       - run: ./docker-volumes/catch-orphans
-        if: always()
   test-no-space-destination:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
@@ -236,7 +231,6 @@ jobs:
         continue-on-error: true
         run: ./get-service-logs postgres14
       - run: ./docker-volumes/catch-orphans
-        if: always()
   test-docker-build-failure:
     runs-on: ubuntu-26.04
     timeout-minutes: 6
@@ -275,4 +269,3 @@ jobs:
         continue-on-error: true
         run: ./get-service-logs postgres14
       - run: ./docker-volumes/catch-orphans
-        if: always()
