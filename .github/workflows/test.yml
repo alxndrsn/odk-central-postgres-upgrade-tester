@@ -1,5 +1,7 @@
----
 name: Run Tests
+
+permissions:
+  contents: read
 
 on:
   push:
@@ -17,7 +19,9 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 1
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - run: ./shellcheck
   test-new-install:
     runs-on: ubuntu-26.04
@@ -32,7 +36,9 @@ jobs:
         - test-new-install
         - test-new-install-postgres14-first
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - run: ./${{ matrix.testScript }} --force
         env:
           TARGET_BRANCH: ${{ matrix.targetBranch }}
@@ -68,7 +74,9 @@ jobs:
         - initialBranch: "upgrade-pg-17"
           targetBranch: "upgrade-pg-17"
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - run: ./test-upgrade_ok-with-restarts --force
         env:
           INITIAL_BRANCH: ${{ matrix.initialBranch }}
@@ -99,7 +107,9 @@ jobs:
         - "upgrade-pg-17"
         - "upgrade-pg-18"
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - run: ./test-upgrade_ok-restricted-size --force
         env:
           INITIAL_BRANCH: ${{ matrix.initialBranch }}
@@ -131,7 +141,9 @@ jobs:
         - "upgrade-pg-17"
         - "upgrade-pg-18"
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - run: INITIAL_BRANCH=${{ matrix.initialBranch }} TARGET_BRANCH=${{ matrix.targetBranch }} ./test-upgrade_stale-postmaster-pid-with-retries --force
       - name: service logs
         if: always()
@@ -174,7 +186,9 @@ jobs:
         # four upgrades
         - "9.6,14-official-initial,14-official-last,17,18"
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - run: BRANCHES="$(sed -E -e 's/(^|,)/\1upgrade-pg-/g' <<<'${{ matrix.branches }}')" ./test-multi-upgrade_ok --force
       - name: service logs
         if: always()
@@ -202,7 +216,9 @@ jobs:
         - "upgrade-pg-17"
         - "upgrade-pg-18"
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - run: ./test-upgrade_no-space-destination --force
         env:
           INITIAL_BRANCH: ${{ matrix.initialBranch }}
@@ -239,7 +255,9 @@ jobs:
         - initialBranch: "upgrade-pg-17"
           targetBranch: "upgrade-pg-17"
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - run: ./test-upgrade_docker-build-failure --force
         env:
           INITIAL_BRANCH: ${{ matrix.initialBranch }}

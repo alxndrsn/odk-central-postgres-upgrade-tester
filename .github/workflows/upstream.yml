@@ -1,5 +1,7 @@
----
 name: Test vs Upstream ODK Central
+
+permissions:
+  contents: read
 
 on:
   push:
@@ -45,7 +47,9 @@ jobs:
           - script: test-multi-upgrade_ok
             branches: upgrade-pg-9.6,upgrade-pg-14-official-initial,upgrade-pg-14-official-last,upstream/master,upstream/next
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - run: ./${{ matrix.script }} --force
         env:
           INITIAL_BRANCH: ${{ matrix.initial }}
