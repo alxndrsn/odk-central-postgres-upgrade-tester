@@ -37,12 +37,12 @@ jobs:
           - script: test-upgrade_stale-postmaster-pid-with-retries
             initial: upgrade-pg-14-official-initial
             target: upstream/next
-            postmaster_pid: 11
+            postmaster_pid: 12
             timeout: 30
           - script: test-upgrade_stale-postmaster-pid-with-retries
             initial: upgrade-pg-14-official-last
             target: upstream/next
-            postmaster_pid: 11
+            postmaster_pid: 12
             timeout: 30
           - script: test-multi-upgrade_ok
             branches: upgrade-pg-9.6,upgrade-pg-14-official-initial,upgrade-pg-14-official-last,upstream/master,upstream/next
